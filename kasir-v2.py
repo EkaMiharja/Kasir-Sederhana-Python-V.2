@@ -1,3 +1,5 @@
+from datetime import datetime
+
 # Daftar barang yang ditampung dalam dictionary
 produk = {
     "1": ["Kopi Aren", 20000, "Minuman"],
@@ -48,6 +50,23 @@ def daftar_makanan():
             print(f"|{key}. | {value[0]} \t\t| Rp{value[1]:,}\t|") # menyisipkan nilai dari dictionary ke dalam string
     print("-------------------------------------")
     return produk
+
+# Fungsi struk
+def struk():
+    print("\n------------------------STRUK------------------------")
+    print("|\t\t\tJapanese Restaurant Sudirman\t\t\t|")
+    print("|\t\t\t\t Jl. Sudirman No. 45\t\t\t\t|")
+    print("|\t\t\t\t", datetime.now().strftime('%d-%m-%Y %H:%M:%S'), "\t\t\t\t|")
+    print("-----------------------------------------------------")
+    print("|No. | Menu\t\t\t| Harga	\t| Jumlah | Total	|")
+    print("-----------------------------------------------------")
+    for i, item in enumerate(keranjang, start=1): # enumerate untuk menghitung jumlah item
+        print(f"|{i}.  | {item[0]} \t| Rp{item[1]:,}\t|  \t{item[2]}\t | Rp{item[3]:,}\t|")
+    print("-----------------------------------------------------")
+    print(f"|Total: Rp{total_sementara:,}\t\t\t\t\t\t\t\t\t|")
+    print(f"|Uang yang diberikan: Rp{bayar:,}\t\t\t\t\t\t|")
+    print(f"|Kembalian: Rp{kembalian:,}\t\t\t\t\t\t\t\t|")
+    print("---------------------Terima kasih--------------------\n")
 
 # Loop while utama
 while True:
@@ -110,13 +129,23 @@ while True:
 
     elif pilihan == "4":
         print("\n-----------PEMBAYARAN------------")
-        if not keranjang:
+        if not keranjang: # jika keranjang kosong
             print("Keranjang kosong!\n")
         else:
-            total_sementara = sum(item[3] for item in keranjang)
+            total_sementara = sum(item[3] for item in keranjang) # menghitung total harga
             for item in keranjang:
-                print(f"{item[0]} ({item[1]})x{item[2]}= Rp{item[3]:,}")
+                print(f"{item[0]} ({item[1]})x{item[2]} = Rp{item[3]:,}")
             print(f"Total Belanja: Rp{total_sementara:,}")
+
+            bayar = int(input("Masukkan jumlah uang: Rp")) #membuat variabel bayar untuk input
+            if bayar >= total_sementara:
+                kembalian = bayar - total_sementara # operasi matematika kembalian
+                struk() # memanggil fungsi struk
+
+    elif pilihan == "5":
+        print("\nTerima kasih telah berbelanja di Japanese Restaurant Sudirman")
+        break # keluar dari loop dan program selesai
+
 
 
 
